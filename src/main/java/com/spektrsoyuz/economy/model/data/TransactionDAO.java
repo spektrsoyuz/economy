@@ -21,7 +21,7 @@ public interface TransactionDAO {
                 timestamp TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 account_id VARCHAR(36) NOT NULL,
                 account_name TEXT NOT NULL,
-                currency_type TEXT NOT NULL,
+                currency TEXT NOT NULL,
                 amount DECIMAL(10,2) NOT NULL,
                 transactor TEXT NOT NULL
             )""")
@@ -29,12 +29,12 @@ public interface TransactionDAO {
 
     // Saves a transaction record to the database
     @SqlUpdate("""
-            INSERT INTO economy_transactions (account_id, account_name, currency_type, amount, transactor)
-            VALUES (:accountId, :accountName, :currencyType, :amount, :transactor)
+            INSERT INTO economy_transactions (account_id, account_name, currency, amount, transactor)
+            VALUES (:accountId, :accountName, :currency, :amount, :transactor)
             """)
     void saveTransaction(@Bind("accountId") final String accountId,
                          @Bind("accountName") final String accountName,
-                         @Bind("currencyType") final String currencyType,
+                         @Bind("currency") final String currency,
                          @Bind("amount") final double amount,
                          @Bind("transactor") final String transactor);
 

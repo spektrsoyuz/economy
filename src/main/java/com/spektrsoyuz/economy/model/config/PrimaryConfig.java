@@ -30,6 +30,9 @@ public class PrimaryConfig extends Config {
     @Comment("Database configuration")
     private DatabaseConfig database = new DatabaseConfig();
 
+    @Comment("Plugin options configuration")
+    private OptionsConfig options = new OptionsConfig();
+
     @Getter
     @Setter
     @Accessors(fluent = true)
@@ -64,6 +67,26 @@ public class PrimaryConfig extends Config {
             private String jdbcUrlParameters = "?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC";
 
         }
+
+    }
+
+    @Getter
+    @Setter
+    @Accessors(fluent = true)
+    @ConfigSerializable
+    public static class OptionsConfig {
+
+        @Comment("Enable account expiration")
+        private boolean accountExpiration = true;
+
+        @Comment("Account expiration duration in days")
+        private int accountExpirationDuration = 30;
+
+        @Comment("Enable transaction expiration")
+        private boolean transactionExpiration = true;
+
+        @Comment("Transaction expiration duration in days")
+        private int transactionExpirationDuration = 30;
 
     }
 
