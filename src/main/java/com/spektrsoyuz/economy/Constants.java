@@ -17,7 +17,6 @@ public final class Constants {
 
     // Config paths
     public static final String CONFIG_PRIMARY = "config.conf";
-    public static final String CONFIG_MESSAGES = "messages.conf";
 
     // Constructor
     private Constants() {

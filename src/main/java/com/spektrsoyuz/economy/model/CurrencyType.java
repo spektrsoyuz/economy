@@ -9,7 +9,14 @@ package com.spektrsoyuz.economy.model;
  * @since 1.0.0
  */
 public enum CurrencyType {
+
+    // Virtual
     DEFAULT,
+
+    // Item-based
     ITEM,
+
+    // Player EXP
     EXP
+
 }

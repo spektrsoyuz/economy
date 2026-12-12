@@ -30,7 +30,7 @@ repositories {
     }
     maven {
         name = "reposilite"
-        url = uri("https://repo.spektrsoyuz.com/snapshots")
+        url = uri("https://repo.spektrsoyuz.com/releases")
     }
 
     // Plugin repositories
@@ -85,7 +85,7 @@ paper {
     version = project.version.toString()
     main = "com.spektrsoyuz.economy.EconomyPlugin"
     description = "A lightweight modern economy plugin"
-    apiVersion = project.version.toString()
+    apiVersion = "26.3"
     website = "https://spektrsoyuz.com"
     authors = listOf("SpektrSoyuz")
     foliaSupported = true
