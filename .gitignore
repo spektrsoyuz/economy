@@ -1,0 +1,11 @@
+# User-specific files
+.idea/
+
+# Gradle
+.gradle/
+build/
+**/build/
+!gradle-wrapper.jar
+
+# Junie
+.junie/plans/

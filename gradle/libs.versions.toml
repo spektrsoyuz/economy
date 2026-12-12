@@ -1,0 +1,36 @@
+[versions]
+shadow = "9.6.1"
+lombok = "9.5.0"
+plugin-yml-paper = "0.9.0"
+paper-api = "26.3.build.+"
+config-adapter = "1.0.0-SNAPSHOT"
+configurate = "4.3.0-SNAPSHOT"
+hikaricp = "7.1.0"
+jdbi = "3.54.0"
+vault-unlocked-api = "2.20"
+placeholderapi = "2.12.3"
+junit-jupiter = "6.1.2"
+mockito = "5.23.0"
+
+[libraries]
+paper-api = { group = "io.papermc.paper", name = "paper-api", version.ref = "paper-api" }
+config-adapter = { group = "com.spektrsoyuz", name = "config-adapter", version.ref = "config-adapter" }
+configurate-hocon = { group = "org.spongepowered", name = "configurate-hocon", version.ref = "configurate" }
+configurate-yaml = { group = "org.spongepowered", name = "configurate-yaml", version.ref = "configurate" }
+hikaricp = { group = "com.zaxxer", name = "HikariCP", version.ref = "hikaricp" }
+jdbi3-core = { group = "org.jdbi", name = "jdbi3-core", version.ref = "jdbi" }
+jdbi3-sqlobject = { group = "org.jdbi", name = "jdbi3-sqlobject", version.ref = "jdbi" }
+vault-unlocked-api = { group = "net.milkbowl.vault", name = "VaultUnlockedAPI", version.ref = "vault-unlocked-api" }
+placeholderapi = { group = "me.clip", name = "placeholderapi", version.ref = "placeholderapi" }
+junit-jupiter = { group = "org.junit.jupiter", name = "junit-jupiter", version.ref = "junit-jupiter" }
+junit-platform-launcher = { group = "org.junit.platform", name = "junit-platform-launcher" }
+mockito-core = { group = "org.mockito", name = "mockito-core", version.ref = "mockito" }
+
+[bundles]
+configurate = ["configurate-hocon", "configurate-yaml"]
+jdbi = ["jdbi3-core", "jdbi3-sqlobject"]
+
+[plugins]
+shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
+lombok = { id = "io.freefair.lombok", version.ref = "lombok" }
+plugin-yml-paper = { id = "de.eldoria.plugin-yml.paper", version.ref = "plugin-yml-paper" }
