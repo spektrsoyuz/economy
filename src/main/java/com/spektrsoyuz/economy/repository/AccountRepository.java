@@ -41,21 +41,17 @@ public final class AccountRepository {
 
     // Asynchronously saves an account to the database
     public void saveAccount(final @NotNull Account account) {
-        CompletableFuture.runAsync(() -> {
-            final String balancesJson = this.plugin.getGson().toJson(account.getBalances());
-
-            this.plugin.getDataController().getJdbi().useExtension(AccountDAO.class, dao ->
-                    dao.saveAccount(
-                            account.getId().toString(),
-                            account.getType().toString(),
-                            account.getName(),
-                            balancesJson,
-                            account.isFrozen(),
-                            account.isAutoDeposit(),
-                            account.isAutoWithdraw()
-                    )
-            );
-        }, this.plugin.getDataController().getExecutor()).exceptionally(ex -> {
+        CompletableFuture.runAsync(() -> this.plugin.getDataController().getJdbi().useExtension(AccountDAO.class, dao ->
+                dao.saveAccount(
+                        account.getId().toString(),
+                        account.getName(),
+                        account.getType().toString(),
+                        account.getBalance(),
+                        account.isFrozen(),
+                        account.isAutoDeposit(),
+                        account.isAutoWithdraw()
+                )
+        ), this.plugin.getDataController().getExecutor()).exceptionally(ex -> {
             this.plugin.getComponentLogger().error("Error saving account '{}'", account.getId(), ex);
             return null;
         });
@@ -77,10 +73,7 @@ public final class AccountRepository {
                 this.plugin.getDataController().getJdbi().withExtension(AccountDAO.class, dao ->
                         dao.getAccountById(id.toString())
                 ), this.plugin.getDataController().getExecutor()
-        ).exceptionally(ex -> {
-            this.plugin.getComponentLogger().error("Error querying account by UUID: {}", id, ex);
-            return Optional.empty();
-        });
+        );
     }
 
     // Asynchronously retrieves an account by its name
@@ -89,10 +82,7 @@ public final class AccountRepository {
                 this.plugin.getDataController().getJdbi().withExtension(AccountDAO.class, dao ->
                         dao.getAccountByName(name)
                 ), this.plugin.getDataController().getExecutor()
-        ).exceptionally(ex -> {
-            this.plugin.getComponentLogger().error("Error querying account by name: {}", name, ex);
-            return Optional.empty();
-        });
+        );
     }
 
     // Asynchronously retrieves all accounts from the database
@@ -100,10 +90,7 @@ public final class AccountRepository {
         return CompletableFuture.supplyAsync(() ->
                         this.plugin.getDataController().getJdbi().withExtension(AccountDAO.class, AccountDAO::getAllAccounts),
                 this.plugin.getDataController().getExecutor()
-        ).exceptionally(ex -> {
-            this.plugin.getComponentLogger().error("Error querying all accounts", ex);
-            return List.of();
-        });
+        );
     }
 
 }

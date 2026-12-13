@@ -7,6 +7,8 @@ import com.spektrsoyuz.economy.model.transaction.Transaction;
 import org.jdbi.v3.sqlobject.customizer.Bind;
 import org.jdbi.v3.sqlobject.statement.SqlUpdate;
 
+import java.math.BigDecimal;
+
 /**
  * Data access object (DAO) for a {@link Transaction}.
  *
@@ -21,7 +23,6 @@ public interface TransactionDAO {
                 timestamp TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
                 account_id VARCHAR(36) NOT NULL,
                 account_name TEXT NOT NULL,
-                currency TEXT NOT NULL,
                 amount DECIMAL(10,2) NOT NULL,
                 transactor TEXT NOT NULL
             )""")
@@ -29,13 +30,12 @@ public interface TransactionDAO {
 
     // Saves a transaction record to the database
     @SqlUpdate("""
-            INSERT INTO economy_transactions (account_id, account_name, currency, amount, transactor)
-            VALUES (:accountId, :accountName, :currency, :amount, :transactor)
+            INSERT INTO economy_transactions (account_id, account_name, amount, transactor)
+            VALUES (:accountId, :accountName, :amount, :transactor)
             """)
     void saveTransaction(@Bind("accountId") final String accountId,
                          @Bind("accountName") final String accountName,
-                         @Bind("currency") final String currency,
-                         @Bind("amount") final double amount,
+                         @Bind("amount") final BigDecimal amount,
                          @Bind("transactor") final String transactor);
 
     // Expires transaction records from the database

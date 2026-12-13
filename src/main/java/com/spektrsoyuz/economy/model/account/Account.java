@@ -7,7 +7,6 @@ import com.spektrsoyuz.economy.model.transaction.Transactor;
 import org.jetbrains.annotations.NotNull;
 
 import java.math.BigDecimal;
-import java.util.Map;
 import java.util.UUID;
 
 /**
@@ -36,9 +35,12 @@ public interface Account {
     @NotNull
     String getDisplayName();
 
-    // Returns the balances
+    // Returns the balance
     @NotNull
-    Map<String, BigDecimal> getBalances();
+    BigDecimal getBalance();
+
+    // Sets the balance
+    void setBalance(@NotNull final BigDecimal balance);
 
     // Returns whether the account is frozen
     boolean isFrozen();
@@ -62,8 +64,7 @@ public interface Account {
     void save();
 
     // Adds a transaction to save queue
-    void saveTransaction(final String currency,
-                         final BigDecimal amount,
+    void saveTransaction(final BigDecimal amount,
                          final Transactor transaction);
 
 }

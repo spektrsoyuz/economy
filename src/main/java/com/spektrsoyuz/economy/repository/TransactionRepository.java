@@ -42,8 +42,7 @@ public final class TransactionRepository {
                 dao.saveTransaction(
                         transaction.accountId().toString(),
                         transaction.accountName(),
-                        transaction.currency(),
-                        transaction.amount().doubleValue(),
+                        transaction.amount(),
                         transaction.transactor().toString()
                 )
         ), this.plugin.getDataController().getExecutor()).exceptionally(ex -> {

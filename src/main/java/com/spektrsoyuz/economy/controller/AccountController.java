@@ -8,7 +8,6 @@ import lombok.RequiredArgsConstructor;
 import org.bukkit.entity.Player;
 
 import java.math.BigDecimal;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -27,7 +26,6 @@ public final class AccountController {
     private final EconomyPlugin plugin;
 
     private final Map<UUID, Account> accounts = new ConcurrentHashMap<>();
-    private final Map<UUID, Long> soundCooldowns = new HashMap<>();
 
     // Initializes the controller
     public void init() {
@@ -77,14 +75,15 @@ public final class AccountController {
     // Creates a new account
     public Account createAccount(final UUID id,
                                  final AccountType type,
-                                 final String name,
-                                 final boolean player) {
+                                 final String name) {
+        final BigDecimal startingBalance = BigDecimal.valueOf(this.plugin.getConfigController().getPrimaryConfig().currency().startingBalance());
+
         final Account account = AccountImpl.builder()
                 .plugin(this.plugin)
                 .id(id)
                 .type(type)
                 .name(name)
-                .balances(Map.of("default", BigDecimal.ZERO))
+                .balance(startingBalance)
                 .build();
 
         // Save the account

@@ -30,8 +30,11 @@ public class PrimaryConfig extends Config {
     @Comment("Database configuration")
     private DatabaseConfig database = new DatabaseConfig();
 
-    @Comment("Plugin options configuration")
+    @Comment("Plugin configuration")
     private OptionsConfig options = new OptionsConfig();
+
+    @Comment("Currency configuration")
+    private CurrencyConfig currency = new CurrencyConfig();
 
     @Getter
     @Setter
@@ -87,6 +90,24 @@ public class PrimaryConfig extends Config {
 
         @Comment("Transaction expiration duration in days")
         private int transactionExpirationDuration = 30;
+
+    }
+
+    @Getter
+    @Setter
+    @Accessors(fluent = true)
+    @ConfigSerializable
+    public static class CurrencyConfig {
+
+        private String name = "crowns";
+
+        private String namePlural = "crowns";
+
+        private String nameSingular = "crown";
+
+        private double startingBalance = 0.0;
+
+        private String symbol = "";
 
     }
 

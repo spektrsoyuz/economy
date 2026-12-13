@@ -9,7 +9,6 @@ import lombok.Setter;
 import org.jetbrains.annotations.NotNull;
 
 import java.math.BigDecimal;
-import java.util.Map;
 import java.util.UUID;
 import java.util.function.Consumer;
 
@@ -28,7 +27,8 @@ public final class AccountImpl implements Account {
     private final AccountType type;
 
     @Getter(onMethod = @__(@Override))
-    private final Map<String, BigDecimal> balances;
+    @Setter(onMethod = @__(@Override))
+    private BigDecimal balance;
 
     @Getter(onMethod = @__(@Override))
     @Setter(onMethod = @__(@Override))
@@ -55,7 +55,7 @@ public final class AccountImpl implements Account {
             final UUID id,
             final AccountType type,
             final String name,
-            final Map<String, BigDecimal> balances,
+            final BigDecimal balance,
             final Boolean frozen,
             final Boolean autoDeposit,
             final Boolean autoWithdraw
@@ -63,7 +63,7 @@ public final class AccountImpl implements Account {
         this.id = id;
         this.type = type;
         this.name = name;
-        this.balances = balances;
+        this.balance = balance != null ? balance : BigDecimal.ZERO;
         this.frozen = frozen != null && frozen;
         this.autoDeposit = autoDeposit != null && autoDeposit;
         this.autoWithdraw = autoWithdraw != null && autoWithdraw;
@@ -101,10 +101,9 @@ public final class AccountImpl implements Account {
 
     // Adds a transaction to the save queue
     @Override
-    public void saveTransaction(final String currency,
-                                final BigDecimal amount,
+    public void saveTransaction(final BigDecimal amount,
                                 final Transactor transactor) {
-        final Transaction transaction = new Transaction(this.id, this.name, currency, amount, transactor);
+        final Transaction transaction = new Transaction(this.id, this.name, amount, transactor);
 
         this.transactionConsumer.accept(transaction);
     }
