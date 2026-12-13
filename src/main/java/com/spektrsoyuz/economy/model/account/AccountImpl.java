@@ -25,6 +25,9 @@ public final class AccountImpl implements Account {
     private final UUID id;
 
     @Getter(onMethod = @__(@Override))
+    private final AccountType type;
+
+    @Getter(onMethod = @__(@Override))
     private final Map<String, BigDecimal> balances;
 
     @Getter(onMethod = @__(@Override))
@@ -50,6 +53,7 @@ public final class AccountImpl implements Account {
     public AccountImpl(
             final EconomyPlugin plugin,
             final UUID id,
+            final AccountType type,
             final String name,
             final Map<String, BigDecimal> balances,
             final Boolean frozen,
@@ -57,6 +61,7 @@ public final class AccountImpl implements Account {
             final Boolean autoWithdraw
     ) {
         this.id = id;
+        this.type = type;
         this.name = name;
         this.balances = balances;
         this.frozen = frozen != null && frozen;

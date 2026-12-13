@@ -35,6 +35,7 @@ public final class AccountMapper implements RowMapper<Account> {
     public Account map(final ResultSet rs,
                        final StatementContext ctx) throws SQLException {
         final UUID id = UUID.fromString(rs.getString("id"));
+        final AccountType type = AccountType.valueOf(rs.getString("type"));
         final String name = rs.getString("name");
         final Map<String, BigDecimal> balances = this.deserializeBalances(rs.getString("balances"));
         final boolean frozen = rs.getBoolean("frozen");
@@ -44,6 +45,7 @@ public final class AccountMapper implements RowMapper<Account> {
         // Build the account
         return AccountImpl.builder()
                 .id(id)
+                .type(type)
                 .name(name)
                 .balances(balances)
                 .frozen(frozen)

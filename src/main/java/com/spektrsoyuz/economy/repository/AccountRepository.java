@@ -47,6 +47,7 @@ public final class AccountRepository {
             this.plugin.getDataController().getJdbi().useExtension(AccountDAO.class, dao ->
                     dao.saveAccount(
                             account.getId().toString(),
+                            account.getType().toString(),
                             account.getName(),
                             balancesJson,
                             account.isFrozen(),

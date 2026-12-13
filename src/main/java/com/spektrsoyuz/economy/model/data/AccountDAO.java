@@ -23,6 +23,7 @@ public interface AccountDAO {
             CREATE TABLE IF NOT EXISTS economy_accounts (
                 id VARCHAR(36) NOT NULL UNIQUE PRIMARY KEY,
                 timestamp TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                type TEXT NOT NULL,
                 name TEXT NOT NULL,
                 balances JSON NOT NULL,
                 frozen BOOLEAN NOT NULL,
@@ -33,10 +34,11 @@ public interface AccountDAO {
 
     // Saves an account record in the database
     @SqlUpdate("""
-            INSERT INTO economy_accounts (id, name, balances, frozen, auto_deposit, auto_withdraw)
-            VALUES (:id, :name, :balances, :frozen, :autoDeposit, :autoWithdraw)
+            INSERT INTO economy_accounts (id, name, type, balances, frozen, auto_deposit, auto_withdraw)
+            VALUES (:id, :name, :type, :balances, :frozen, :autoDeposit, :autoWithdraw)
             ON DUPLICATE KEY UPDATE
                 name = :name,
+                type = :type,
                 balances = :balances,
                 frozen = :frozen,
                 auto_deposit = :autoDeposit,
@@ -44,6 +46,7 @@ public interface AccountDAO {
             """)
     void saveAccount(@Bind("id") final String id,
                      @Bind("name") final String name,
+                     @Bind("type") final String type,
                      @Bind("balances") final String balances,
                      @Bind("frozen") final boolean frozen,
                      @Bind("autoDeposit") final boolean autoDeposit,

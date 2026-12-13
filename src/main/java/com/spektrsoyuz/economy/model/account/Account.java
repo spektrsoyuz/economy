@@ -21,6 +21,10 @@ public interface Account {
     @NotNull
     UUID getId();
 
+    // Returns the type
+    @NotNull
+    AccountType getType();
+
     // Returns the name
     @NotNull
     String getName();
