@@ -27,31 +27,25 @@ public interface AccountDAO {
                 type TEXT NOT NULL,
                 name TEXT NOT NULL,
                 balance DECIMAL(10,2) NOT NULL,
-                frozen BOOLEAN NOT NULL,
-                auto_deposit BOOLEAN NOT NULL,
-                auto_withdraw BOOLEAN NOT NULL
+                frozen BOOLEAN NOT NULL
             )""")
     void createAccountsTable();
 
     // Saves an account record in the database
     @SqlUpdate("""
-            INSERT INTO economy_accounts (id, name, type, balance, frozen, auto_deposit, auto_withdraw)
-            VALUES (:id, :name, :type, :balance, :frozen, :autoDeposit, :autoWithdraw)
+            INSERT INTO economy_accounts (id, name, type, balance, frozen)
+            VALUES (:id, :name, :type, :balance, :frozen)
             ON DUPLICATE KEY UPDATE
                 name = :name,
                 type = :type,
-                balance = :balances,
-                frozen = :frozen,
-                auto_deposit = :autoDeposit,
-                auto_withdraw = :autoWithdraw;
+                balance = :balance,
+                frozen = :frozen;
             """)
     void saveAccount(@Bind("id") final String id,
                      @Bind("name") final String name,
                      @Bind("type") final String type,
                      @Bind("balance") final BigDecimal balance,
-                     @Bind("frozen") final boolean frozen,
-                     @Bind("autoDeposit") final boolean autoDeposit,
-                     @Bind("autoWithdraw") final boolean autoWithdraw);
+                     @Bind("frozen") final boolean frozen);
 
     // Deletes an account record from the database
     @SqlUpdate("DELETE FROM economy_accounts WHERE id = :id")
@@ -62,15 +56,15 @@ public interface AccountDAO {
     void expireAccounts(@Bind("days") final int days);
 
     // Retrieves an account record from the database by its UUID
-    @SqlQuery("SELECT id, type, name, balance, frozen, auto_deposit, auto_withdraw FROM economy_accounts WHERE id = :id")
+    @SqlQuery("SELECT id, type, name, balance, frozen FROM economy_accounts WHERE id = :id")
     Optional<Account> getAccountById(@Bind("id") final String id);
 
     // Retrieves an account record from the database by its name
-    @SqlQuery("SELECT id, type, name, balance, frozen, auto_deposit, auto_withdraw FROM economy_accounts WHERE name = :name")
+    @SqlQuery("SELECT id, type, name, balance, frozen FROM economy_accounts WHERE name = :name")
     Optional<Account> getAccountByName(@Bind("name") final String name);
 
     // Retrieves all account records from the database
-    @SqlQuery("SELECT id, type, name, balance, frozen, auto_deposit, auto_withdraw FROM economy_accounts")
+    @SqlQuery("SELECT id, type, name, balance, frozen FROM economy_accounts")
     List<Account> getAllAccounts();
 
 }

@@ -48,18 +48,6 @@ public interface Account {
     // Sets whether the account is frozen
     void setFrozen(final boolean frozen);
 
-    // Returns whether auto deposit is enabled
-    boolean isAutoDeposit();
-
-    // Sets whether auto deposit is enabled
-    void setAutoDeposit(final boolean autoDeposit);
-
-    // Returns whether auto withdraw is enabled
-    boolean isAutoWithdraw();
-
-    // Sets whether auto withdraw is enabled
-    void setAutoWithdraw(final boolean autoWithdraw);
-
     // Adds the account to save queue
     void save();
 

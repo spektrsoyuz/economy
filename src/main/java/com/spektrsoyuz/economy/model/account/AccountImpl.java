@@ -37,13 +37,6 @@ public final class AccountImpl implements Account {
     @Getter(onMethod = @__(@Override))
     @Setter(onMethod = @__(@Override))
     private boolean frozen;
-    @Getter(onMethod = @__(@Override))
-    @Setter(onMethod = @__(@Override))
-    private boolean autoDeposit;
-
-    @Getter(onMethod = @__(@Override))
-    @Setter(onMethod = @__(@Override))
-    private boolean autoWithdraw;
 
     private final Consumer<Account> accountConsumer;
     private final Consumer<Transaction> transactionConsumer;
@@ -56,17 +49,13 @@ public final class AccountImpl implements Account {
             final AccountType type,
             final String name,
             final BigDecimal balance,
-            final Boolean frozen,
-            final Boolean autoDeposit,
-            final Boolean autoWithdraw
+            final Boolean frozen
     ) {
         this.id = id;
         this.type = type;
         this.name = name;
         this.balance = balance != null ? balance : BigDecimal.ZERO;
         this.frozen = frozen != null && frozen;
-        this.autoDeposit = autoDeposit != null && autoDeposit;
-        this.autoWithdraw = autoWithdraw != null && autoWithdraw;
 
         this.accountConsumer = plugin.getAccountRepository()::saveAccount; // plugin.getAccountQueueTask()::queue;
         this.transactionConsumer = plugin.getTransactionRepository()::saveTransaction; // plugin.getTransactionQueueTask()::queue;

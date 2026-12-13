@@ -35,7 +35,6 @@ repositories {
 
     // Plugin repositories
     maven("https://repo.codemc.io/repository/creatorfromhell/")
-    maven("https://repo.extendedclip.com/content/repositories/placeholderapi/")
 }
 
 dependencies {
@@ -49,7 +48,6 @@ dependencies {
 
     // Plugin dependencies
     compileOnly(libs.vault.unlocked.api)
-    compileOnly(libs.placeholderapi)
 
     testImplementation(libs.junit.jupiter)
     testImplementation(libs.mockito.core)
@@ -96,22 +94,6 @@ paper {
             load = PaperPluginDescription.RelativeLoadOrder.BEFORE
             required = true
             joinClasspath = true
-        }
-        // Supported plugins
-        register("PlaceholderAPI") {
-            load = PaperPluginDescription.RelativeLoadOrder.AFTER
-            required = false
-            joinClasspath = true
-        }
-        register("Towny") {
-            load = PaperPluginDescription.RelativeLoadOrder.AFTER
-            required = false
-            joinClasspath = false
-        }
-        register("QuickShop-Hikari") {
-            load = PaperPluginDescription.RelativeLoadOrder.AFTER
-            required = false
-            joinClasspath = false
         }
     }
 

@@ -6,8 +6,12 @@ package com.spektrsoyuz.economy;
 import com.spektrsoyuz.economy.controller.AccountController;
 import com.spektrsoyuz.economy.controller.ConfigController;
 import com.spektrsoyuz.economy.controller.DataController;
+import com.spektrsoyuz.economy.listener.PlayerListener;
 import com.spektrsoyuz.economy.repository.AccountRepository;
 import com.spektrsoyuz.economy.repository.TransactionRepository;
+import io.papermc.paper.command.brigadier.Commands;
+import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
+import io.papermc.paper.threadedregions.scheduler.AsyncScheduler;
 import lombok.Getter;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -41,13 +45,45 @@ public final class EconomyPlugin extends JavaPlugin {
         this.accountRepository.init();
         this.transactionRepository.init();
 
+        // Check for Vault
+        if (this.getServer().getPluginManager().getPlugin("Vault") == null) {
+            this.getComponentLogger().error("Failed to get provider for Vault plugin, disabling plugin");
+            this.getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
+
         this.accountController.init();
+
+        this.registerCommands();
+        this.registerListeners();
+        this.registerTasks();
     }
 
     // Called when this plugin is disabled
     @Override
     public void onDisable() {
         this.dataController.close();
+
+        this.getServer().getGlobalRegionScheduler().cancelTasks(this);
+    }
+
+    // Registers commands
+    private void registerCommands() {
+        this.getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
+            final Commands registrar = event.registrar();
+
+
+        });
+    }
+
+    // Registers listeners
+    private void registerListeners() {
+        new PlayerListener(this).register();
+    }
+
+    // Registers tasks
+    private void registerTasks() {
+        final AsyncScheduler asyncScheduler = this.getServer().getAsyncScheduler();
     }
 
 }

@@ -8,7 +8,6 @@ configurate = "4.3.0-SNAPSHOT"
 hikaricp = "7.1.0"
 jdbi = "3.54.0"
 vault-unlocked-api = "2.20"
-placeholderapi = "2.12.3"
 junit-jupiter = "6.1.2"
 mockito = "5.23.0"
 
@@ -20,7 +19,6 @@ hikaricp = { group = "com.zaxxer", name = "HikariCP", version.ref = "hikaricp" }
 jdbi3-core = { group = "org.jdbi", name = "jdbi3-core", version.ref = "jdbi" }
 jdbi3-sqlobject = { group = "org.jdbi", name = "jdbi3-sqlobject", version.ref = "jdbi" }
 vault-unlocked-api = { group = "net.milkbowl.vault", name = "VaultUnlockedAPI", version.ref = "vault-unlocked-api" }
-placeholderapi = { group = "me.clip", name = "placeholderapi", version.ref = "placeholderapi" }
 junit-jupiter = { group = "org.junit.jupiter", name = "junit-jupiter", version.ref = "junit-jupiter" }
 junit-platform-launcher = { group = "org.junit.platform", name = "junit-platform-launcher" }
 mockito-core = { group = "org.mockito", name = "mockito-core", version.ref = "mockito" }

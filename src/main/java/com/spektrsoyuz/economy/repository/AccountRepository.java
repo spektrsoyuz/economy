@@ -47,9 +47,7 @@ public final class AccountRepository {
                         account.getName(),
                         account.getType().toString(),
                         account.getBalance(),
-                        account.isFrozen(),
-                        account.isAutoDeposit(),
-                        account.isAutoWithdraw()
+                        account.isFrozen()
                 )
         ), this.plugin.getDataController().getExecutor()).exceptionally(ex -> {
             this.plugin.getComponentLogger().error("Error saving account '{}'", account.getId(), ex);

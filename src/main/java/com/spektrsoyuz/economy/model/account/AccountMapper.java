@@ -32,8 +32,6 @@ public final class AccountMapper implements RowMapper<Account> {
         final String name = rs.getString("name");
         final BigDecimal balance = rs.getBigDecimal("balance");
         final boolean frozen = rs.getBoolean("frozen");
-        final boolean autoDeposit = rs.getBoolean("auto_deposit");
-        final boolean autoWithdraw = rs.getBoolean("auto_withdraw");
 
         // Build the account
         return AccountImpl.builder()
@@ -43,8 +41,6 @@ public final class AccountMapper implements RowMapper<Account> {
                 .name(name)
                 .balance(balance)
                 .frozen(frozen)
-                .autoDeposit(autoDeposit)
-                .autoWithdraw(autoWithdraw)
                 .build();
     }
 
